@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية لـ يُمن 💙</title>
+    <style>
+        /* الألوان: بيبي بلو، أبيض، وأسود */
+        body { margin: 0; padding: 0; background-color: #89CFF0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; color: #000000; }
+        .container { background: #ffffff; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 90%; max-width: 450px; display: none; border: 1px solid #ddd; }
+        #password-screen { display: block; }
+        input { padding: 12px; margin: 10px 0; width: 85%; border: 2px solid #89CFF0; border-radius: 5px; text-align: center; font-size: 16px; background: #fff; color: #000; }
+        button { background-color: #000000; color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 10px; font-weight: bold; transition: 0.3s; }
+        button:hover { background-color: #333; }
+        .heart-btn { font-size: 80px; background: none; border: none; cursor: pointer; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        
+        .message-text { font-size: 17px; color: #333; line-height: 1.8; margin-bottom: 20px; text-align: justify; font-weight: 500; }
+        video, audio { width: 100%; border-radius: 10px; outline: none; margin-top: 15px; border: 1px solid #eee; }
+        video { background-color: #000; max-height: 250px; }
+        
+        .quote-text { font-size: 18px; font-weight: bold; color: #000; margin: 20px 0; line-height: 1.6; display: none; padding: 15px; border-right: 5px solid #89CFF0; background: #f0f8ff; }
+        #myAudio { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="password-screen" class="container">
+        <h2>أهلاً يا يُمن 💙</h2>
+        <input type="text" id="passInput" placeholder="اكتبي كلمة السر هنا...">
+        <br>
+        <button onclick="checkPassword()">فتح المفاجأة ✨</button>
+        <p id="error-msg" style="color:red; display:none; margin-top:10px;">كلمة السر غلط، حاولي تاني يا حبيبي!</p>
+    </div>
+
+    <div id="heart-screen" class="container">
+        <h3>دوسي على القلب 💙</h3>
+        <button class="heart-btn" onclick="showScreen('message-screen')">💙</button>
+    </div>
+
+    <div id="message-screen" class="container">
+        <div class="message-text">
+            <p>يُمن حبيبي رمضان مُبارك عليكي يا عُمري ربنا يجعلك من الفائزين بيه يارب واهو خلاص بقينا بدبلته ومحدش هيعرف يكلمنا خالص 😂💙</p>
+            <p>خليكي فاكرة أني دايمًا مهما بعدتني المسافات والوقت والدنيا فأنتوا في قلبي ثابتين 💝</p>
+            <p>ولو احتاجتيني في أي وقت صدقيني لو أطول أجيب نجمة من السما مش هتأخر ابدًا أنا مش عندي اخوات بنات ولا حد قريب مني عموما لكن كان لما حد يسألني بقول عندي انتوا والانسان حزين حزن السنين على البعد ده لكن مكانك في قلبي محفوظ ولا حد يقدر يوصله ربنا يتمملك على خير يا حبيبي ويجعل أيامك مع أحمد كُلها هنا وحُب وسعادة وفرح ويبعد عنكم أي عين وحشة أو شر أو زعل 💙</p>
+            <p>وخليكي فاكرة دايمًا أني أنا موجودة مهما بعدت ومهما حصل ايه فبدون قصدي والله ربنا يعلم أنا بعافر ازاي 😔</p>
+            <p>وخليكي عارفة أني بحبك وبحب أشوفك مبسوطة دايما اللي عدينا بيه سوا مش قليل وكبرنا سوا وزعلنا وفرحنا وأتمنى اننا نقري كل ده ومفيش حاجة تضعفه 🤨💙</p>
+            <p style="text-align:center;">Love u ya baby 😙</p>
+        </div>
+        <button onclick="showScreen('media-screen')">التالي 🎁</button>
+    </div>
+
+    <div id="media-screen" class="container">
+        <video id="myVideo" controls playsinline>
+            <source src="https://files.catbox.moe/eajunj.mp4" type="video/mp4">
+        </video>
+        
+        <div id="myText" class="quote-text">
+            <p>"مهما بعدنا وماتكلمناش، في ناس بتفضل حتة مننا.. تلاقي نفسك بتفكر فيهم، وتحس بيهم، وكأنهم لسة قاعدين جنبك.. لأن اللي بيربط قلوبنا أقوى بكتير من أي مسافة أو غياب")"</p>
+        </div>
+        
+        <audio id="myAudio" controls>
+            <source src="https://files.catbox.moe/6ji1t0.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function unlockMedia() {
+            const video = document.getElementById('myVideo');
+            const audio = document.getElementById('myAudio');
+            video.play().then(() => { video.pause(); }).catch(e => {});
+            audio.play().then(() => { audio.pause(); }).catch(e => {});
+        }
+
+        function checkPassword() {
+            var pass = document.getElementById('passInput').value.trim();
+            // تم تغيير كلمة السر هنا
+            if(pass === 'الازدال الموڤ') {
+                unlockMedia();
+                document.getElementById('password-screen').style.display = 'none';
+                document.getElementById('heart-screen').style.display = 'block';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        function showScreen(screenId) {
+            document.getElementById('heart-screen').style.display = 'none';
+            document.getElementById('message-screen').style.display = 'none';
+            document.getElementById(screenId).style.display = 'block';
+            if(screenId === 'media-screen') {
+                document.getElementById('myVideo').play();
+            }
+        }
+
+        document.getElementById('myVideo').onended = function() {
+            document.getElementById('myText').style.display = 'block';
+            setTimeout(function() {
+                var audio = document.getElementById('myAudio');
+                audio.style.display = 'block';
+                audio.play();
+            }, 3000);
+        };
+    </script>
+</body>
+</html>
